@@ -1,0 +1,129 @@
+
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 100 10% 96%;
+    --foreground: 160 32% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 160 32% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 164 52% 19%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 159 37% 91%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 150 13% 92%;
+    --muted-foreground: 151 9% 35%;
+
+    --accent: 153 24% 91%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 145 12% 88%;
+    --input: 145 11% 79%;
+    --ring: 160 46% 29%;
+
+    --radius: 0.875rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 164 52% 19%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 159 37% 91%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 160 46% 29%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer components {
+  .metro-card {
+    @apply bg-white rounded-xl shadow-md p-5 transition-all hover:shadow-lg;
+  }
+  
+  .metro-input {
+    @apply w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary focus:outline-none;
+  }
+  
+  .metro-button {
+    @apply px-4 py-2 rounded-lg bg-metro-green text-white font-medium hover:bg-opacity-90 transition-all;
+  }
+  
+  .metro-button-secondary {
+    @apply px-4 py-2 rounded-lg bg-metro-blue text-white font-medium hover:bg-opacity-90 transition-all;
+  }
+  
+  .metro-tab-active {
+    @apply border-b-2 border-metro-green text-metro-green font-medium;
+  }
+  
+  .metro-tab {
+    @apply border-b-2 border-transparent text-gray-500 hover:text-gray-700 transition-all;
+  }
+}
+
+@layer components {
+  .metro-page {
+    @apply mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8;
+  }
+
+  .metro-page-title {
+    @apply text-balance text-4xl font-semibold leading-tight tracking-[-0.045em] text-foreground sm:text-5xl;
+  }
+
+  .metro-page-intro {
+    @apply mx-auto my-4 max-w-[1376px] rounded-[28px] bg-[#e8f0eb] px-4 py-12 sm:my-6 sm:py-16;
+    margin-inline: max(1rem, calc((100% - 1376px) / 2));
+  }
+
+  .metro-auth-card {
+    @apply rounded-[28px] border border-border bg-card p-5 shadow-[0_20px_55px_-32px_rgba(24,65,50,.38)] sm:p-8;
+  }
+
+  .metro-data-scroll {
+    @apply min-w-0 overflow-x-auto rounded-xl;
+  }
+}
