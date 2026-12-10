@@ -17,7 +17,7 @@ const About = () => {
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="metro-page-title">About Dhaka Metro Rail</h1>
             <p className="mt-6 text-lg text-gray-600">
-              Transforming urban transportation in Bangladesh with modern, efficient, and sustainable public transit solutions.
+              How Bangladesh’s first metro gave Dhaka a new way across the city.
             </p>
           </div>
         </div>
@@ -26,28 +26,24 @@ const About = () => {
       {/* Our Story Section */}
       <section className="py-16">
         <div className="container px-4 mx-auto">
-          <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
+          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-16">
             <div>
-              <h2 className="text-3xl font-semibold tracking-tight text-foreground">Our Story</h2>
-              <p className="mt-4 text-gray-600">
-                Dhaka Metro Rail represents a significant milestone in Bangladesh's transportation infrastructure. Launched in 2022, it was conceived as a solution to the capital city's growing traffic congestion and environmental concerns.
+              <h2 className="max-w-[18ch] text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">When Dhaka took the train</h2>
+              <p className="mt-5 max-w-prose text-lg leading-relaxed text-muted-foreground">
+                Above the traffic, a new commute began. In December 2022, passengers boarded Bangladesh’s first metro at Uttara North and rode as far as Agargaon.
               </p>
-              <p className="mt-4 text-gray-600">
-                The project began with the MRT Line-6, connecting Uttara to Motijheel, spanning 20.1 kilometers with 16 stations. This marked the first step in an ambitious plan to develop a comprehensive metro network across Dhaka by 2030.
+              <p className="mt-4 max-w-prose leading-relaxed text-muted-foreground">
+                In November 2023, MRT Line 6 reached Motijheel. The extension brought Farmgate, Shahbagh, and Dhaka University onto the same line as Uttara and Mirpur, changing how riders could get to class, to work, or across town.
               </p>
-              <p className="mt-4 text-gray-600">
-                Today, Dhaka Metro Rail serves thousands of commuters daily, providing a reliable, safe, and efficient alternative to road transportation, while reducing carbon emissions and improving the quality of urban life.
-              </p>
+              <a href="https://openjicareport.jica.go.jp/pdf/12390829.pdf#page=4" className="mt-6 inline-block text-sm font-semibold text-primary underline underline-offset-4">Read the Line 6 project history</a>
             </div>
-            <div className="flex items-center justify-center">
-              <div className="relative h-96 w-full overflow-hidden rounded-xl shadow-xl">
-                <img 
-                  src="https://tfe-bd.sgp1.cdn.digitaloceanspaces.com/posts/30756/metro.jpg" 
-                  alt="Dhaka Metro Train" 
-                  className="object-cover w-full h-full"
-                />
-              </div>
-            </div>
+            <img
+              src={`${import.meta.env.BASE_URL}images/metro-station-clock.webp`}
+              alt="An analog clock above a bilingual lift sign at a Dhaka Metro station"
+              width={960}
+              height={1280}
+              className="mx-auto aspect-[4/5] w-full max-w-md rounded-[28px] object-cover object-center"
+            />
           </div>
         </div>
       </section>
@@ -237,4 +233,4 @@ const About = () => {
   );
 };
 
-export default About; 
+export default About;

@@ -35,7 +35,7 @@ const Index = () => {
                 Ride through Dhaka.
               </h1>
               <p className="mt-5 max-w-sm text-base leading-relaxed text-white/85 sm:text-lg">
-                Plan your route, know your fare, and see what’s changing before you reach the platform.
+                Your next train, your fare, and any service changes at a glance.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Button asChild className="h-12 gap-2 rounded-full bg-[#d6fae7] px-5 text-sm font-semibold text-[#10382b] hover:bg-white">
