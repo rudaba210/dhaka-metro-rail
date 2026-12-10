@@ -19,6 +19,8 @@ if DEBUG and not SECRET_KEY:
     SECRET_KEY = "django-insecure-local-metro-development-key-do-not-deploy"
 
 SECURE_SSL_REDIRECT = not DEBUG
+if os.getenv("VERCEL") == "1":
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 SECURE_HSTS_SECONDS = 0 if DEBUG else 31536000
@@ -57,6 +59,14 @@ DATABASES = {
         "NAME": os.getenv("DJANGO_DB_PATH") or BASE_DIR / "db.sqlite3",
     }
 }
+
+if database_url := os.getenv("DATABASE_URL"):
+    import dj_database_url
+
+    DATABASES["default"] = dj_database_url.parse(database_url)
+    DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = True
+elif os.getenv("VERCEL") == "1":
+    raise ImproperlyConfigured("Connect PostgreSQL and set DATABASE_URL before deploying Django on Vercel.")
 
 TEMPLATES = [
     {
@@ -97,6 +107,7 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 
